@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bcs8vjcns1ons"]
+
+[ext_resource type="Texture2D" uid="uid://b1ot2e4irabg" path="res://assets/Seed.png" id="1_4gq7n"]
+[ext_resource type="Script" uid="uid://c14hjyjrq7hno" path="res://scripts/item.gd" id="2_s8enn"]
+
+[node name="Item" type="Node2D" unique_id=989247054]
+z_index = 1
+script = ExtResource("2_s8enn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1721850469]
+custom_minimum_size = Vector2(16, 16)
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("1_4gq7n")
+expand_mode = 1
