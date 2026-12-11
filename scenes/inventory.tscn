@@ -13,24 +13,28 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 280.0
+offset_top = 146.0
+offset_right = -321.0
+offset_bottom = -163.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_53g1v")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=745951265]
 layout_mode = 0
-offset_left = 335.0
-offset_top = 135.0
-offset_right = 855.0
-offset_bottom = 477.0
+offset_left = 15.0
+offset_top = -12.0
+offset_right = 535.0
+offset_bottom = 330.0
 texture = ExtResource("1_hj2ta")
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1517151200]
 layout_mode = 0
-offset_left = 494.0
-offset_top = 223.0
-offset_right = 809.0
-offset_bottom = 429.0
+offset_left = 189.0
+offset_top = 144.0
+offset_right = 506.0
+offset_bottom = 311.0
 columns = 6
 
 [node name="Slot1" type="Panel" parent="GridContainer" unique_id=23485919]
@@ -136,42 +140,6 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
 script = ExtResource("3_ty45s")
 
 [node name="Slot18" type="Panel" parent="GridContainer" unique_id=1530770473]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot19" type="Panel" parent="GridContainer" unique_id=840630290]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot20" type="Panel" parent="GridContainer" unique_id=2019704850]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot21" type="Panel" parent="GridContainer" unique_id=87344538]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot22" type="Panel" parent="GridContainer" unique_id=71929602]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot23" type="Panel" parent="GridContainer" unique_id=168305004]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
-script = ExtResource("3_ty45s")
-
-[node name="Slot24" type="Panel" parent="GridContainer" unique_id=532256877]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_53g1v")
