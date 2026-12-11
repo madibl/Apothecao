@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bxxic8yhg8qp4"]
+
+[ext_resource type="Texture2D" uid="uid://chqy3k0csqf7u" path="res://assets/InventorySlot.png" id="1_4qkdb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2n1yv"]
+texture = ExtResource("1_4qkdb")
+
+[node name="Hotbar" type="Control" unique_id=889385378]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 385.0
+offset_top = 582.0
+offset_right = -450.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=985286526]
+layout_mode = 0
+offset_right = 308.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1158463958]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=227630052]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot1" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1534581630]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="Slot2" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2077932336]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="Slot3" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=381785040]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="Slot4" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=645910236]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="Slot5" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1281988257]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="Slot6" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2023963282]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")

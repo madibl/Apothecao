@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b4dj22p13ypyg" path="res://assets/TX Tileset Grass.png" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cfndmw7ytrsvv" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://dusoce550kkhi" path="res://scripts/inventory_layer.gd" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bxxic8yhg8qp4" path="res://scenes/hotbar.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dapa0b83ncoip" path="res://scenes/inventory.tscn" id="5_tefeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
@@ -95,8 +96,10 @@ process_mode = 3
 script = ExtResource("4_tbgi4")
 
 [node name="Inventory" parent="CanvasLayer" unique_id=1435551281 instance=ExtResource("5_tefeu")]
-z_index = 3
+visible = false
 offset_left = 314.0
 offset_top = 159.0
 offset_right = -284.0
 offset_bottom = -155.0
+
+[node name="Hotbar" parent="CanvasLayer" unique_id=889385378 instance=ExtResource("5_tbgi4")]
