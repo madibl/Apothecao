@@ -1,8 +1,16 @@
 extends Control
+class_name PlayerInventory
 
 const SlotClass = preload("res://scripts/slot.gd")
 @onready var inventory_slots = $GridContainer
 var holding_item = null 
+
+# variables and signals for hotbars
+signal active_slot_changed(index : int)
+signal inventory_changed
+
+const HOTBAR_SIZE : int = 8
+var active_slot_index : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -31,3 +39,16 @@ func slot_gui_input(event: InputEvent, slot : SlotClass):
 func _input(event):
 	if holding_item:
 		holding_item.global_position = get_global_mouse_position()
+		
+func select_hotbar_slot(index : int) -> void:
+	var new_index = posmod(index, HOTBAR_SIZE)
+	
+	if new_index == active_slot_index:
+		return
+		
+	else:
+		active_slot_index = new_index
+		active_slot_changed.emit(active_slot_index)
+		
+func get_active_item():
+	return inventory_slots.get_child(active_slot_index).item

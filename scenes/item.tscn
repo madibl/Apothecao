@@ -9,8 +9,8 @@ script = ExtResource("2_s8enn")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1721850469]
 custom_minimum_size = Vector2(16, 16)
-offset_right = 45.0
-offset_bottom = 45.0
+offset_right = 32.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("1_4gq7n")
 expand_mode = 1

@@ -1,7 +1,7 @@
 extends Panel
 
-var default_tex = preload("res://assets/InventorySlot.png")
-var empty_tex = preload("res://assets/InventorySlotEmpty.png")
+var default_tex = preload("res://assets/ui/inventory_slot.png")
+var empty_tex = preload("res://assets/ui/inventory_slot_empty.png")
 
 var default_style : StyleBoxTexture = null
 var empty_style : StyleBoxTexture = null

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3ohv5haxi8iv"
-path="res://.godot/imported/InventorySlotEmpty.png-7e3938840d6c2a6775b68438e0df1ab4.ctex"
+uid="uid://bjfouik4l8no0"
+path="res://.godot/imported/inventory_slot_empty.png-e36a7e6e2d5ee71469e40200a99b165d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/InventorySlotEmpty.png"
-dest_files=["res://.godot/imported/InventorySlotEmpty.png-7e3938840d6c2a6775b68438e0df1ab4.ctex"]
+source_file="res://assets/ui/inventory_slot_empty.png"
+dest_files=["res://.godot/imported/inventory_slot_empty.png-e36a7e6e2d5ee71469e40200a99b165d.ctex"]
 
 [params]
 

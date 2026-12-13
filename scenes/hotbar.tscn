@@ -1,27 +1,37 @@
 [gd_scene format=3 uid="uid://bxxic8yhg8qp4"]
 
-[ext_resource type="Texture2D" uid="uid://chqy3k0csqf7u" path="res://assets/InventorySlot.png" id="1_4qkdb"]
+[ext_resource type="Texture2D" uid="uid://bebu06tdwy583" path="res://assets/ui/inventory_slot.png" id="1_yj1xu"]
+[ext_resource type="Script" uid="uid://bweohu6qbcih8" path="res://scripts/hotbar.gd" id="2_4qkdb"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2n1yv"]
-texture = ExtResource("1_4qkdb")
+texture = ExtResource("1_yj1xu")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yj1xu"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88235295, 0.4509804, 1)
 
 [node name="Hotbar" type="Control" unique_id=889385378]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 385.0
-offset_top = 582.0
-offset_right = -450.0
-offset_bottom = -9.0
+offset_left = 185.0
+offset_top = 311.0
+offset_right = -160.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("2_4qkdb")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=985286526]
 layout_mode = 0
-offset_right = 308.0
-offset_bottom = 48.0
+offset_right = 292.0
+offset_bottom = 40.0
 mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1158463958]
@@ -37,31 +47,177 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Slot1" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1534581630]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="Slot2" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2077932336]
-custom_minimum_size = Vector2(48, 48)
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot1" unique_id=1373407593]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot1" unique_id=1953080735]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot2" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=500267987]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="Slot3" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=381785040]
-custom_minimum_size = Vector2(48, 48)
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=874091448]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=876184599]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot3" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=884089159]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="Slot4" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=645910236]
-custom_minimum_size = Vector2(48, 48)
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=1631708925]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=693355752]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot4" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=487858768]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="Slot5" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1281988257]
-custom_minimum_size = Vector2(48, 48)
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=491142409]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=519660836]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot5" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=485210145]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="Slot6" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2023963282]
-custom_minimum_size = Vector2(48, 48)
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=1635640888]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=806590716]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot6" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1170198675]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=1067458607]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=574662713]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot7" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1312834084]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=1298566001]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=1657095938]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
+
+[node name="Slot8" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=389688031]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=707479433]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=1981263450]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
