@@ -58,6 +58,21 @@ func select_hotbar_slot(index : int) -> void:
 		active_slot_index = new_index
 		active_slot_changed.emit(active_slot_index)
 		
+func consume_active_item() -> void:
+	var slot = get_slot(active_slot_index)
+	var item = slot.item
+
+	if item == null:
+		return
+
+	item.quantity -= 1
+
+	if item.quantity <= 0:
+		slot.pick_from_slot()
+		item.queue_free()
+
+	inventory_changed.emit()
+		
 func get_active_item():
 	return get_item(active_slot_index)
 

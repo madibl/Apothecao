@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://bcs8vjcns1ons"]
 
 [ext_resource type="Texture2D" uid="uid://b1ot2e4irabg" path="res://assets/Seed.png" id="1_4gq7n"]
+[ext_resource type="Script" uid="uid://cmngfb3b3g0ms" path="res://scripts/items/item_data.gd" id="2_ro5b8"]
 [ext_resource type="Script" uid="uid://c14hjyjrq7hno" path="res://scripts/item.gd" id="2_s8enn"]
+[ext_resource type="Resource" uid="uid://bgi24qybjmamm" path="res://resources/tools/basic_hoe.tres" id="3_d265e"]
+[ext_resource type="Resource" uid="uid://dwutb15wh6d4r" path="res://resources/items/goji_seeds.tres" id="4_5vp5n"]
 
 [node name="Item" type="Node2D" unique_id=989247054]
 z_index = 1
 script = ExtResource("2_s8enn")
+test_items = Array[ExtResource("2_ro5b8")]([ExtResource("3_d265e"), ExtResource("4_5vp5n")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1721850469]
 custom_minimum_size = Vector2(16, 16)
