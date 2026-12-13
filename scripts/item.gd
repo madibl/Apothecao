@@ -5,3 +5,7 @@ func _ready() -> void:
 		$TextureRect.texture = load("res://assets/Seed2.png")
 	else:
 		$TextureRect.texture = load("res://assets/Seed.png")
+
+func get_icon() -> Texture2D:
+	return $TextureRect.texture
+	

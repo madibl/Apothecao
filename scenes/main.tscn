@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dusoce550kkhi" path="res://scripts/inventory_layer.gd" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bxxic8yhg8qp4" path="res://scenes/hotbar.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dapa0b83ncoip" path="res://scenes/inventory.tscn" id="5_tefeu"]
-[ext_resource type="Script" uid="uid://bweohu6qbcih8" path="res://scripts/hotbar.gd" id="6_tefeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
 texture = ExtResource("1_0wfyh")
@@ -109,5 +108,4 @@ offset_left = 169.0
 offset_top = 314.0
 offset_right = -471.0
 offset_bottom = -46.0
-script = ExtResource("6_tefeu")
 inventory = NodePath("../Inventory")

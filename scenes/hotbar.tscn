@@ -51,7 +51,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot1" unique_id=1373407593]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot1" unique_id=1373407593]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -68,12 +68,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot2" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=500267987]
+[node name="Slot2" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1347522190]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=874091448]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=2132921779]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -82,7 +82,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=876184599]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot2" unique_id=1109849950]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -90,12 +90,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot3" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=884089159]
+[node name="Slot3" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=676170242]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=1631708925]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=1696952523]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -104,7 +104,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=693355752]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot3" unique_id=1680925189]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -112,12 +112,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot4" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=487858768]
+[node name="Slot4" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1573909695]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=491142409]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=1491566694]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -126,7 +126,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=519660836]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot4" unique_id=1766909563]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -134,12 +134,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot5" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=485210145]
+[node name="Slot5" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1881224820]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=1635640888]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=1198719942]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -148,7 +148,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=806590716]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot5" unique_id=134694228]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -156,12 +156,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot6" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1170198675]
+[node name="Slot6" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1744604107]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=1067458607]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=1292973448]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -170,7 +170,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=574662713]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot6" unique_id=1750399105]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -178,12 +178,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot7" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1312834084]
+[node name="Slot7" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=651395497]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=1298566001]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=1817324340]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -192,7 +192,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=1657095938]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot7" unique_id=433313881]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -200,12 +200,12 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yj1xu")
 
-[node name="Slot8" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=389688031]
+[node name="Slot8" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1880222689]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_2n1yv")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=707479433]
+[node name="ItemTexture" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=298799986]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -214,7 +214,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=1981263450]
+[node name="SelectionHighlight" type="Panel" parent="PanelContainer/MarginContainer/HBoxContainer/Slot8" unique_id=210332813]
 visible = false
 layout_mode = 0
 offset_right = 32.0

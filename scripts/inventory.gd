@@ -22,19 +22,27 @@ func slot_gui_input(event: InputEvent, slot : SlotClass):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
 			if holding_item != null:
-				if !slot.item: # Place holding item to slot
+				if !slot.item: 
+					# Place holding item to slot
 					slot.put_into_slot(holding_item)
 					holding_item = null
-				else: # Swap holding item with item in slot
+					
+					inventory_changed.emit()
+				else: 
+					# Swap holding item with item in slot
 					var temp_item = slot.item
 					slot.pick_from_slot()
 					temp_item.global_position = event.global_position
 					slot.put_into_slot(holding_item)
 					holding_item = temp_item
+					
+					inventory_changed.emit()
 			elif slot.item:
 				holding_item = slot.item
 				slot.pick_from_slot()
 				holding_item.global_position = get_global_mouse_position()
+				
+				inventory_changed.emit()
 
 func _input(event):
 	if holding_item:
@@ -51,4 +59,10 @@ func select_hotbar_slot(index : int) -> void:
 		active_slot_changed.emit(active_slot_index)
 		
 func get_active_item():
-	return inventory_slots.get_child(active_slot_index).item
+	return get_item(active_slot_index)
+
+func get_slot(index : int):
+	return inventory_slots.get_child(index)
+	
+func get_item(index : int):
+	return get_slot(index).item
