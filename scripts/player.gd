@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @export var speed : float = 200.0
+@export var inventory : PlayerInventory
 var direction : Vector2 = Vector2.ZERO
 
 func read_input():
@@ -26,3 +27,12 @@ func read_input():
 	
 func _physics_process(delta):
 	read_input()
+
+# TODO: Implement using active item
+func use_active_item() -> void:
+	var item = inventory.get_active_item()
+	
+	if item == null:
+		return
+		
+	print("Using Item: ", item)
