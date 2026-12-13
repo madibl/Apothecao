@@ -18,30 +18,47 @@ func _ready() -> void:
 		inv_slot.gui_input.connect(slot_gui_input.bind(inv_slot))
 		
 
-func slot_gui_input(event: InputEvent, slot : SlotClass):
+func slot_gui_input(event: InputEvent, slot: SlotClass):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
+
 			if holding_item != null:
-				if !slot.item: 
-					# Place holding item to slot
+
+				# Place item into empty slot
+				if !slot.item:
 					slot.put_into_slot(holding_item)
 					holding_item = null
-					
-					inventory_changed.emit()
-				else: 
-					# Swap holding item with item in slot
+
+				# NEW: Merge matching stacks
+				elif slot.item.can_stack_with(holding_item):
+					var amount_added = slot.item.add_to_stack(
+						holding_item.quantity
+					)
+
+					holding_item.quantity -= amount_added
+
+					if holding_item.quantity == 0:
+						holding_item.queue_free()
+						holding_item = null
+					else:
+						holding_item.update_quantity_label()
+
+				# Swap different items
+				else:
 					var temp_item = slot.item
 					slot.pick_from_slot()
-					temp_item.global_position = event.global_position
+					temp_item.global_position = get_global_mouse_position()
 					slot.put_into_slot(holding_item)
 					holding_item = temp_item
-					
-					inventory_changed.emit()
+
+				inventory_changed.emit()
+
+			# Pick up item
 			elif slot.item:
 				holding_item = slot.item
 				slot.pick_from_slot()
 				holding_item.global_position = get_global_mouse_position()
-				
+
 				inventory_changed.emit()
 
 func _input(event):
@@ -70,6 +87,8 @@ func consume_active_item() -> void:
 	if item.quantity <= 0:
 		slot.pick_from_slot()
 		item.queue_free()
+	else:
+		item.update_quantity_label()
 
 	inventory_changed.emit()
 		

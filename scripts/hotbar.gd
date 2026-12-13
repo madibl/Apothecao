@@ -24,13 +24,20 @@ func _ready() -> void:
 func refresh() -> void:
 	for i in range(slot_container.get_child_count()):
 		var hotbar_slot = slot_container.get_child(i)
+
 		var item_texture = hotbar_slot.get_node("ItemTexture")
+		var quantity_label = hotbar_slot.get_node("QuantityLabel")
+
 		var item = inventory.get_item(i)
-		
+
 		if item == null:
 			item_texture.texture = null
+			quantity_label.visible = false
+
 		else:
 			item_texture.texture = item.get_icon()
+			quantity_label.text = str(item.quantity)
+			quantity_label.visible = item.quantity > 1
 
 # Update visual selection indicator
 func update_selection(index: int) -> void:
