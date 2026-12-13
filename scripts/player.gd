@@ -28,11 +28,22 @@ func read_input():
 func _physics_process(delta):
 	read_input()
 
-# TODO: Implement using active item
 func use_active_item() -> void:
 	var item = inventory.get_active_item()
-	
+
 	if item == null:
 		return
-		
-	print("Using Item: ", item)
+
+	var target_position = get_global_mouse_position()
+	var success = item.use(self, target_position)
+
+	if success and item.data.consumable:
+		inventory.consume_active_item()
+
+func _unhandled_input(event : InputEvent) -> void:
+	if event.is_action_pressed("use_item"):
+		if inventory.is_visible_in_tree():
+			return
+
+		use_active_item()
+		get_viewport().set_input_as_handled()

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SeedData" format=3 uid="uid://dwutb15wh6d4r"]
+
+[ext_resource type="Texture2D" uid="uid://dtutqch1olyak" path="res://assets/Seed2.png" id="1_547tu"]
+[ext_resource type="Script" uid="uid://bu2skc5ymlyb2" path="res://scripts/items/seed_data.gd" id="1_j0j01"]
+
+[resource]
+script = ExtResource("1_j0j01")
+plant_type = "Goji Berry"
+item_id = "goji_berry_seeds"
+item_name = "Goji Berry Seeds"
+description = "Seeds to grow goji berry plants."
+icon = ExtResource("1_547tu")
+max_stack_size = 99
+consumable = true
+metadata/_custom_type_script = "uid://bu2skc5ymlyb2"

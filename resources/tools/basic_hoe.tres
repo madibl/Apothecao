@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HoeData" format=3 uid="uid://bgi24qybjmamm"]
+
+[ext_resource type="Texture2D" uid="uid://pi3rssdo1eab" path="res://assets/items/basic_hoe.png" id="1_elhlb"]
+[ext_resource type="Script" uid="uid://btshnahn22ho2" path="res://scripts/items/hoe_data.gd" id="1_lc3co"]
+
+[resource]
+script = ExtResource("1_lc3co")
+item_id = "basic_hoe"
+item_name = "Basic Hoe"
+description = "A simple hoe that tills the ground 1 tile at a time."
+icon = ExtResource("1_elhlb")
+metadata/_custom_type_script = "uid://btshnahn22ho2"
