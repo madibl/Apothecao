@@ -26,6 +26,12 @@ func use(player: Node2D, target_position: Vector2) -> bool:
 		return false
 
 	return data.use(player, target_position)
+
+func secondary_use(player: Node2D, target_position: Vector2) -> bool:
+	if data == null:
+		return false
+
+	return data.secondary_use(player, target_position)
 	
 func update_quantity_label() -> void:
 	$TextureRect/QuantityLabel.text = str(quantity)
