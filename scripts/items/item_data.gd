@@ -8,6 +8,10 @@ class_name ItemData
 
 @export var max_stack_size : int = 1
 @export var consumable : bool = false
+@export var requires_tile_target: bool = false
 
 func use(player : Node2D, target_postion : Vector2) -> bool:
+	return false
+	
+func secondary_use(player: Node2D, target_position: Vector2) -> bool:
 	return false

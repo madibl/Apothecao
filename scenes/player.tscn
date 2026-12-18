@@ -353,3 +353,6 @@ animation = &"walk_down"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=747936813]
 position = Vector2(0, 22.5)
 shape = SubResource("RectangleShape2D_g2els")
+
+[node name="FeetMarker" type="Marker2D" parent="." unique_id=1483847406]
+position = Vector2(0, 23)

@@ -9,4 +9,5 @@ item_id = "basic_hoe"
 item_name = "Basic Hoe"
 description = "A simple hoe that tills the ground 1 tile at a time."
 icon = ExtResource("1_elhlb")
+requires_tile_target = true
 metadata/_custom_type_script = "uid://btshnahn22ho2"

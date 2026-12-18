@@ -5,9 +5,21 @@ class_name HoeData
 
 
 func use(player: Node2D, target_position: Vector2) -> bool:
-	print("Attempting to till soil at: ", target_position)
+	var terrain := player.get("terrain") as FarmTerrain
+	
+	if terrain == null:
+		return false
+	
+	var cell := terrain.local_to_map(terrain.to_local(target_position))
+	
+	return terrain.till_tile(cell)
 
-	# TODO: Check if tile can be tilled
-	# TODO: Till the ground
-
-	return false
+func secondary_use(player: Node2D, target_position: Vector2) -> bool:
+	var terrain := player.get("terrain") as FarmTerrain
+	
+	if terrain == null:
+		return false
+	
+	var cell := terrain.local_to_map(terrain.to_local(target_position))
+	
+	return terrain.recover_tile(cell)
