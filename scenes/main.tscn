@@ -19,7 +19,7 @@ texture = ExtResource("2_o6xl0")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, -7)
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, -7.7317734, 0.051454544, 0, 8, 8.78825, -0.24531364)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, -16, 0, 0, 8, 16, 0)
 1:0/0 = 0
 1:0/0/texture_origin = Vector2i(0, -7)
 1:0/0/custom_data_1 = true
@@ -67,7 +67,7 @@ inventory = NodePath("../CanvasLayer/Inventory")
 terrain = NodePath("../TileMapLayer")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1545088734]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=269825237]
 process_mode = 3

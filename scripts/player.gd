@@ -1,12 +1,13 @@
 extends CharacterBody2D
 
-@export var speed : float = 200.0
+@export var speed : float = 150.0
 @export var inventory : PlayerInventory
 @export var terrain: FarmTerrain
+@export var interaction_radius: float = 48.0
 
 @onready var feet: Marker2D = $FeetMarker
-
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var interaction_circle: Line2D = $FeetMarker/InteractionCircle
 
 var direction: Vector2 = Vector2.DOWN
 var target_cell: Vector2i
@@ -36,6 +37,7 @@ func _physics_process(delta):
 	read_input()
 	update_animation()
 	update_tile_target()
+	setup_interaction_circle()
 
 func use_active_item(secondary: bool = false) -> void:
 	if inventory == null:
@@ -52,15 +54,23 @@ func use_active_item(secondary: bool = false) -> void:
 		if terrain == null:
 			return
 
-		target_cell = terrain.get_target_cell(
-			feet.global_position,
-			direction
-		)
+		target_cell = terrain.get_target_cell(target_position)
 
-		target_position = terrain.to_global(
-			terrain.map_to_local(target_cell)
-		)
+		if not is_tile_in_reach(target_cell):
+			return
+		
+		target_position = terrain.get_cell_world_position(target_cell)
 
+	# Face direction you till in
+	var facing := target_position - feet.global_position
+
+	if not facing.is_zero_approx():
+		direction = Vector2.from_angle(
+			snappedf(facing.angle(), PI / 4.0)
+		).round()
+
+		update_animation()
+	
 	var success: bool
 
 	if secondary:
@@ -120,11 +130,7 @@ func update_tile_target() -> void:
 	if terrain == null:
 		return
 
-	if inventory == null:
-		terrain.hide_highlight()
-		return
-
-	if inventory.is_visible_in_tree():
+	if inventory == null or inventory.is_visible_in_tree():
 		terrain.hide_highlight()
 		return
 
@@ -138,9 +144,32 @@ func update_tile_target() -> void:
 		terrain.hide_highlight()
 		return
 
-	target_cell = terrain.get_target_cell(
-		feet.global_position,
-		direction
-	)
+	interaction_circle.show()
+	target_cell = terrain.get_target_cell(get_global_mouse_position())
 
-	terrain.highlight_tile(target_cell)
+	# Do not highlight empty space
+	if terrain.get_cell_source_id(target_cell) == -1:
+		terrain.hide_highlight()
+		return
+
+	terrain.highlight_tile(target_cell, is_tile_in_reach(target_cell))
+
+func is_tile_in_reach(cell: Vector2i) -> bool:
+	var tile_position := terrain.get_cell_world_position(cell)
+
+	return feet.global_position.distance_to(tile_position) \
+		<= interaction_radius
+		
+func setup_interaction_circle() -> void:
+	interaction_circle.clear_points()
+
+	for i in range(64):
+		var angle := TAU * float(i) / 64
+		var point := Vector2.from_angle(angle) * (interaction_radius / 2)
+		interaction_circle.add_point(point)
+
+	interaction_circle.closed = true
+	interaction_circle.width = 1.0
+	interaction_circle.default_color = Color(1, 1, 1, 0.5)
+	interaction_circle.z_index = 10
+	interaction_circle.show()

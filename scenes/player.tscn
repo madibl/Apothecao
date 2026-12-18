@@ -356,3 +356,5 @@ shape = SubResource("RectangleShape2D_g2els")
 
 [node name="FeetMarker" type="Marker2D" parent="." unique_id=1483847406]
 position = Vector2(0, 23)
+
+[node name="InteractionCircle" type="Line2D" parent="FeetMarker" unique_id=60432898]

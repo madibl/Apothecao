@@ -85,38 +85,21 @@ func is_tilled(cell: Vector2i) -> bool:
 
 	return farm_tiles[cell].tilled
 
-func get_target_cell(world_position : Vector2, facing : Vector2) -> Vector2i:
-	var current_cell := local_to_map(to_local(world_position))
-	var current_center := to_global(map_to_local(current_cell))
+func get_target_cell(world_position: Vector2) -> Vector2i:
+	return local_to_map(to_local(world_position))
 
-	var best_cell := current_cell
-	var best_score: float = -INF
+func get_cell_world_position(cell: Vector2i) -> Vector2:
+	return to_global(map_to_local(cell))
 
-	for neighbor in get_surrounding_cells(current_cell):
-		var neighbor_center := to_global(map_to_local(neighbor))
-
-		var neighbor_direction := (
-			neighbor_center - current_center
-		).normalized()
-
-		var score := facing.normalized().dot(neighbor_direction)
-
-		if score > best_score:
-			best_score = score
-			best_cell = neighbor
-
-	return best_cell
-	
-func highlight_tile(cell: Vector2i) -> void:
+func highlight_tile(cell: Vector2i, in_reach: bool) -> void:
 	tile_highlight.position = map_to_local(cell)
 
-	if can_till(cell) or can_recover(cell):
-		tile_highlight.color = Color(0.741, 1.0, 0.247, 0.349)
+	if in_reach and (can_till(cell) or can_recover(cell)):
+		tile_highlight.color = Color(1, 1, 0.4, 0.35)
 	else:
 		tile_highlight.color = Color(1, 0.2, 0.2, 0.35)
 
 	tile_highlight.show()
-
 
 func hide_highlight() -> void:
 	tile_highlight.hide()
