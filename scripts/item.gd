@@ -13,7 +13,6 @@ func _ready() -> void:
 	if data != null:
 		$TextureRect.texture = data.icon
 
-
 func get_icon() -> Texture2D:
 	if data == null:
 		return null
@@ -55,3 +54,9 @@ func add_to_stack(amount: int) -> int:
 	update_quantity_label()
 
 	return amount_added
+
+func can_target(player: Node2D, target_position: Vector2) -> bool:
+	if data == null:
+		return false
+
+	return data.can_target(player, target_position)

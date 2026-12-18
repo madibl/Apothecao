@@ -15,3 +15,6 @@ func use(player : Node2D, target_postion : Vector2) -> bool:
 	
 func secondary_use(player: Node2D, target_position: Vector2) -> bool:
 	return false
+	
+func can_target(player: Node2D, target_position: Vector2) -> bool:
+	return false
