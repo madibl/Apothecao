@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvb355qmkkxua"
-path="res://.godot/imported/TX Props.png-b4806d2a526d7da20466e8e05a5591a6.ctex"
+uid="uid://4j3c1mhdqaag"
+path="res://.godot/imported/16x32 All Animations-Sheet.png-24f2306b1b284b35ebaaf615b9bb4bcc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/TX Props.png"
-dest_files=["res://.godot/imported/TX Props.png-b4806d2a526d7da20466e8e05a5591a6.ctex"]
+source_file="res://assets/player/16x32/16x32 All Animations-Sheet.png"
+dest_files=["res://.godot/imported/16x32 All Animations-Sheet.png-24f2306b1b284b35ebaaf615b9bb4bcc.ctex"]
 
 [params]
 

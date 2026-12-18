@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qw8neufetkb4"
-path="res://.godot/imported/Basic_Plants.png-cb756a8b8ad59be61cbc835ade938b32.ctex"
+uid="uid://cki5p8d71m5gf"
+path="res://.godot/imported/ramps.png-4526da9e958fc1a92485fb06636bd6e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Basic_Plants.png"
-dest_files=["res://.godot/imported/Basic_Plants.png-cb756a8b8ad59be61cbc835ade938b32.ctex"]
+source_file="res://assets/garden/ramps.png"
+dest_files=["res://.godot/imported/ramps.png-4526da9e958fc1a92485fb06636bd6e2.ctex"]
 
 [params]
 

@@ -2,7 +2,10 @@ extends CharacterBody2D
 
 @export var speed : float = 200.0
 @export var inventory : PlayerInventory
-var direction : Vector2 = Vector2.ZERO
+
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var direction: Vector2 = Vector2.DOWN
 
 func read_input():
 	velocity = Vector2()
@@ -27,6 +30,7 @@ func read_input():
 	
 func _physics_process(delta):
 	read_input()
+	update_animation()
 
 func use_active_item() -> void:
 	var item = inventory.get_active_item()
@@ -47,3 +51,31 @@ func _unhandled_input(event : InputEvent) -> void:
 
 		use_active_item()
 		get_viewport().set_input_as_handled()
+		
+func update_animation() -> void:
+	var prefix: String
+	var suffix: String
+
+	if velocity == Vector2.ZERO:
+		prefix = "idle_"
+	else:
+		prefix = "walk_"
+
+	animated_sprite.flip_h = direction.x < 0
+
+	if direction.y > 0:
+		if direction.x == 0:
+			suffix = "down"
+		else:
+			suffix = "side_down"
+
+	elif direction.y < 0:
+		if direction.x == 0:
+			suffix = "up"
+		else:
+			suffix = "side_up"
+
+	else:
+		suffix = "side"
+
+	animated_sprite.play(prefix + suffix)

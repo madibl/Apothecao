@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bja1f1obdp2op"
-path="res://.godot/imported/Sprite sheet for Basic Pack.png-eabe7b01c3a789601ffb6404d896cf0e.ctex"
+uid="uid://cjx0vjmgudqm8"
+path="res://.godot/imported/16x32 Walk-Sheet.png-2dae06e8d68249fcd5f009b561a8af41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprite sheet for Basic Pack.png"
-dest_files=["res://.godot/imported/Sprite sheet for Basic Pack.png-eabe7b01c3a789601ffb6404d896cf0e.ctex"]
+source_file="res://assets/player/16x32 Walk-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Walk-Sheet.png-2dae06e8d68249fcd5f009b561a8af41.ctex"]
 
 [params]
 
