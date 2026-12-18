@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbdno3k8u7eip"
-path="res://.godot/imported/TX Struct.png-54a6627605c978a4d365f0713238f729.ctex"
+uid="uid://w7er745dqdgl"
+path="res://.godot/imported/16x32 Jump-Sheet.png-488d5a6b9f2f23bc5d5e2ce14b32eb0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/TX Struct.png"
-dest_files=["res://.godot/imported/TX Struct.png-54a6627605c978a4d365f0713238f729.ctex"]
+source_file="res://assets/player/16x32/16x32 Jump-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Jump-Sheet.png-488d5a6b9f2f23bc5d5e2ce14b32eb0c.ctex"]
 
 [params]
 

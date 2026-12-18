@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0mpy4qr7fv4v"
-path="res://.godot/imported/Basic_tools_and_meterials.png-bbb88715059d99ca7f1adeec29250261.ctex"
+uid="uid://c4ljak6tpgcqf"
+path="res://.godot/imported/16x32 Interact-Sheet.png-ae8ce6a2aa8fe4388d4b8c0dc1a2108a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Basic_tools_and_meterials.png"
-dest_files=["res://.godot/imported/Basic_tools_and_meterials.png-bbb88715059d99ca7f1adeec29250261.ctex"]
+source_file="res://assets/player/16x32/16x32 Interact-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Interact-Sheet.png-ae8ce6a2aa8fe4388d4b8c0dc1a2108a.ctex"]
 
 [params]
 

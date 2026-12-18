@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4dj22p13ypyg"
-path="res://.godot/imported/TX Tileset Grass.png-025db4c27fa3754abaa5c5816735163c.ctex"
+uid="uid://bkfvfg5rqjqnm"
+path="res://.godot/imported/16x32 Rotate-Sheet.png-b94d7846c104a3a308d80f94965f4d2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/TX Tileset Grass.png"
-dest_files=["res://.godot/imported/TX Tileset Grass.png-025db4c27fa3754abaa5c5816735163c.ctex"]
+source_file="res://assets/player/16x32/16x32 Rotate-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Rotate-Sheet.png-b94d7846c104a3a308d80f94965f4d2b.ctex"]
 
 [params]
 

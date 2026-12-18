@@ -22,6 +22,7 @@ grow_vertical = 2
 script = ExtResource("1_53g1v")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=745951265]
+texture_filter = 1
 layout_mode = 0
 offset_left = -222.0
 offset_top = -128.5
