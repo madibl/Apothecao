@@ -62,10 +62,10 @@ visible = false
 z_index = 1
 color = Color(0.6430724, 0.94338155, 0.4441152, 1)
 
-[node name="ApothecaryExterior" parent="." instance=ExtResource("6_apoext")]
+[node name="ApothecaryExterior" parent="." unique_id=2036642531 instance=ExtResource("6_apoext")]
 position = Vector2(323, 120)
 
-[node name="ApothecaryInterior" parent="." instance=ExtResource("7_apoint")]
+[node name="ApothecaryInterior" parent="." unique_id=48364764 instance=ExtResource("7_apoint")]
 position = Vector2(3000, 0)
 
 [node name="Player" parent="." unique_id=1516095905 node_paths=PackedStringArray("inventory", "terrain") instance=ExtResource("2_sugp2")]
