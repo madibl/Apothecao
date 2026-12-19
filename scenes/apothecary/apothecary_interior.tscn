@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
 [ext_resource type="Script" path="res://scripts/apothecary/apothecary_menu.gd" id="2_menu"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="3_interact"]
+[ext_resource type="Script" path="res://scripts/apothecary/customer.gd" id="4_customer"]
+[ext_resource type="Script" path="res://scripts/apothecary/customer_menu.gd" id="5_customer_menu"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(300, 20)
@@ -93,6 +95,7 @@ shape = SubResource("Shape_bench")
 
 [node name="Customer" type="StaticBody2D" parent="."]
 position = Vector2(70, 0)
+script = ExtResource("4_customer")
 
 [node name="Body" type="Polygon2D" parent="Customer"]
 color = Color(0.3, 0.5, 0.7, 1)
@@ -170,14 +173,15 @@ offset_right = 384.0
 offset_bottom = 226.0
 text = "Exit"
 
-[node name="CustomerMenu" type="Control" parent="UI"]
+[node name="CustomerMenu" type="Control" parent="UI" node_paths=PackedStringArray("customer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_menu")
+script = ExtResource("5_customer_menu")
+customer = NodePath("../../Customer")
 
 [node name="Dim" type="ColorRect" parent="UI/CustomerMenu"]
 layout_mode = 1
@@ -191,9 +195,9 @@ color = Color(0, 0, 0, 0.5)
 [node name="Panel" type="Panel" parent="UI/CustomerMenu"]
 layout_mode = 0
 offset_left = 120.0
-offset_top = 60.0
+offset_top = 16.0
 offset_right = 520.0
-offset_bottom = 300.0
+offset_bottom = 304.0
 
 [node name="Title" type="Label" parent="UI/CustomerMenu/Panel"]
 layout_mode = 0
@@ -202,27 +206,33 @@ offset_top = 12.0
 offset_right = 384.0
 offset_bottom = 40.0
 theme_override_font_sizes/font_size = 20
-text = "Customer"
+text = "Diagnosis"
 
 [node name="Body" type="Label" parent="UI/CustomerMenu/Panel"]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 52.0
+offset_top = 44.0
 offset_right = 384.0
-offset_bottom = 180.0
-theme_override_font_sizes/font_size = 12
-text = "“Doctor... I've been feeling run down and cold lately. Can you help me?”
-
-(Affliction readings come in #17.)"
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 11
+text = "(customer dialogue)"
 autowrap_mode = 3
 
 [node name="CloseButton" type="Button" parent="UI/CustomerMenu/Panel"]
 layout_mode = 0
 offset_left = 300.0
-offset_top = 196.0
+offset_top = 250.0
 offset_right = 384.0
-offset_bottom = 226.0
+offset_bottom = 278.0
 text = "Goodbye"
+
+[node name="Bars" type="VBoxContainer" parent="UI/CustomerMenu/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 106.0
+offset_right = 384.0
+offset_bottom = 244.0
+theme_override_constants/separation = 6
 
 [connection signal="interacted" from="Workbench/Interactable" to="UI/WorkbenchMenu" method="open"]
 [connection signal="interacted" from="Customer/Interactable" to="UI/CustomerMenu" method="open"]

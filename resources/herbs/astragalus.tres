@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="HerbData" format=3]
+[gd_resource type="Resource" script_class="HerbData" format=3 uid="uid://diyeo4riw7e23"]
 
-[ext_resource type="Script" path="res://scripts/items/herb_data.gd" id="1_herb"]
+[ext_resource type="Script" uid="uid://cm7i0b01jss1u" path="res://scripts/items/herb_data.gd" id="1_herb"]
 
 [sub_resource type="Gradient" id="Gradient_icon"]
 interpolation_mode = 1
@@ -20,7 +20,6 @@ script = ExtResource("1_herb")
 nature = "Slightly warm"
 qi_quantity = 20
 thermal_balance = 10
-qi_circulation = 0
 item_id = "astragalus"
 item_name = "Astragalus"
 description = "Slightly warm herb."
