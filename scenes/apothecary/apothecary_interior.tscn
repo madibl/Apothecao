@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/apothecary/customer.gd" id="4_customer"]
 [ext_resource type="Script" path="res://scripts/apothecary/customer_menu.gd" id="5_customer_menu"]
 [ext_resource type="PackedScene" path="res://scenes/apothecary/workbench_menu.tscn" id="6_bench_menu"]
+[ext_resource type="PackedScene" path="res://scenes/apothecary/rating_menu.tscn" id="7_rating_menu"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(300, 20)
@@ -185,6 +186,10 @@ offset_right = 384.0
 offset_bottom = 244.0
 theme_override_constants/separation = 6
 
+[node name="RatingMenu" parent="UI" node_paths=PackedStringArray("customer") instance=ExtResource("7_rating_menu")]
+customer = NodePath("../../Customer")
+
 [connection signal="interacted" from="Workbench/Interactable" to="UI/WorkbenchMenu" method="open"]
 [connection signal="interacted" from="Customer/Interactable" to="UI/CustomerMenu" method="open"]
 [connection signal="pressed" from="UI/CustomerMenu/Panel/CloseButton" to="UI/CustomerMenu" method="close"]
+[connection signal="remedy_finished" from="UI/WorkbenchMenu" to="UI/RatingMenu" method="deliver"]

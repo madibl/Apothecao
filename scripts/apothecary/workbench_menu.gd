@@ -7,8 +7,8 @@ class_name WorkbenchMenu
 ##      grind / knead) and build up concentration.
 ## The Qi preview on the right updates live on both pages.
 
-## Emitted when the player finishes a remedy (delivery is #20).
-signal remedy_finished(remedy: Remedy)
+## Emitted when the player finishes a remedy and hands it to the customer.
+signal remedy_finished(remedy: Remedy, player: Node2D)
 
 @export var customer: Customer
 
@@ -212,8 +212,14 @@ func _refresh_preparation() -> void:
 
 
 func _on_finish_pressed() -> void:
-	status_label.text = "(Delivery comes in #20.)"
-	remedy_finished.emit(remedy)
+	if remedy == null or not remedy.is_prepared():
+		return
+	var finished := remedy
+	var p := player
+	# The herbs are used up: clear them so close() doesn't return them.
+	selected.clear()
+	close()
+	remedy_finished.emit(finished, p)
 
 
 # --- Selection ----------------------------------------------------------------
