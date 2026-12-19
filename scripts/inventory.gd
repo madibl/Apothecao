@@ -120,3 +120,74 @@ func get_slot(index : int):
 	
 func get_item(index : int):
 	return get_slot(index).item
+
+# Total quantity of each item across all slots, in slot order.
+# Returns { item_id: [ItemData, quantity] }.
+func get_item_counts() -> Dictionary:
+	var counts := {}
+
+	for slot in inventory_slots.get_children():
+		if slot.item == null or slot.item.data == null:
+			continue
+
+		var data: ItemData = slot.item.data
+		if counts.has(data.item_id):
+			counts[data.item_id][1] += slot.item.quantity
+		else:
+			counts[data.item_id] = [data, slot.item.quantity]
+
+	return counts
+
+# Removes up to `amount` of an item, taking from the last slots first so the
+# hotbar keeps its stacks as long as possible. Returns how many were removed.
+func remove_item(data: ItemData, amount: int = 1) -> int:
+	var removed := 0
+	var slots := inventory_slots.get_children()
+	slots.reverse()
+
+	for slot in slots:
+		if removed >= amount:
+			break
+		if slot.item == null or slot.item.data == null \
+				or slot.item.data.item_id != data.item_id:
+			continue
+
+		var item = slot.item
+		var take := mini(amount - removed, item.quantity)
+		item.quantity -= take
+		removed += take
+
+		if item.quantity <= 0:
+			slot.pick_from_slot()
+			item.queue_free()
+		else:
+			item.update_quantity_label()
+
+	if removed > 0:
+		inventory_changed.emit()
+
+	return removed
+
+# Adds an item, topping up matching stacks first, then using empty slots.
+# Returns how many did NOT fit.
+func add_item(data: ItemData, amount: int = 1) -> int:
+	var slots := inventory_slots.get_children()
+
+	if data.max_stack_size > 1:
+		for slot in slots:
+			if amount <= 0:
+				break
+			if slot.item != null and slot.item.data != null \
+					and slot.item.data.item_id == data.item_id:
+				amount -= slot.item.add_to_stack(amount)
+
+	for slot in slots:
+		if amount <= 0:
+			break
+		if slot.item == null:
+			var n := mini(amount, data.max_stack_size)
+			slot.spawn_item(data, n)
+			amount -= n
+
+	inventory_changed.emit()
+	return amount
