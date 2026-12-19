@@ -17,6 +17,8 @@ func _ready() -> void:
 	refresh_style()
 
 func refresh_style():
+	tooltip_text = item.data.get_tooltip() if item != null and item.data != null else ""
+
 	if item == null:
 		add_theme_stylebox_override("panel", empty_style)
 	else:

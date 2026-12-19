@@ -33,11 +33,13 @@ func refresh() -> void:
 		if item == null:
 			item_texture.texture = null
 			quantity_label.visible = false
+			hotbar_slot.tooltip_text = ""
 
 		else:
 			item_texture.texture = item.get_icon()
 			quantity_label.text = str(item.quantity)
 			quantity_label.visible = item.quantity > 1
+			hotbar_slot.tooltip_text = item.data.get_tooltip() if item.data else ""
 
 # Update visual selection indicator
 func update_selection(index: int) -> void:
