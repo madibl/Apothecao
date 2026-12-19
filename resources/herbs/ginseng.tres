@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HerbData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/herb_data.gd" id="1_herb"]
+
+[sub_resource type="Gradient" id="Gradient_icon"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.8)
+colors = PackedColorArray(0.9, 0.8, 0.55, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_icon"]
+gradient = SubResource("Gradient_icon")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[resource]
+script = ExtResource("1_herb")
+nature = "Slightly warm"
+qi_quantity = 30
+thermal_balance = 5
+qi_circulation = 0
+item_id = "ginseng"
+item_name = "Ginseng"
+description = "Slightly warm herb."
+icon = SubResource("GradientTexture2D_icon")
+max_stack_size = 99

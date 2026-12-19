@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dusoce550kkhi" path="res://scripts/inventory_layer.gd" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dequ5pex3c4vw" path="res://scenes/hotbar.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dapa0b83ncoip" path="res://scenes/inventory.tscn" id="5_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/apothecary/apothecary_exterior.tscn" id="6_apoext"]
+[ext_resource type="PackedScene" path="res://scenes/apothecary/apothecary_interior.tscn" id="7_apoint"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tipki"]
 texture = ExtResource("1_tefeu")
@@ -59,6 +61,12 @@ script = ExtResource("3_o6xl0")
 visible = false
 z_index = 1
 color = Color(0.6430724, 0.94338155, 0.4441152, 1)
+
+[node name="ApothecaryExterior" parent="." instance=ExtResource("6_apoext")]
+position = Vector2(323, 120)
+
+[node name="ApothecaryInterior" parent="." instance=ExtResource("7_apoint")]
+position = Vector2(3000, 0)
 
 [node name="Player" parent="." unique_id=1516095905 node_paths=PackedStringArray("inventory", "terrain") instance=ExtResource("2_sugp2")]
 z_index = 2

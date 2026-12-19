@@ -4,6 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://u5nx5x7qk7cc" path="res://assets/ui/inventory.png" id="2_53g1v"]
 [ext_resource type="Texture2D" uid="uid://bebu06tdwy583" path="res://assets/ui/inventory_slot.png" id="3_53g1v"]
 [ext_resource type="Script" uid="uid://ccv1o45h04dn0" path="res://scripts/slot.gd" id="3_ty45s"]
+[ext_resource type="Resource" uid="uid://bgi24qybjmamm" path="res://resources/tools/basic_hoe.tres" id="10_hoe"]
+[ext_resource type="Resource" uid="uid://dwutb15wh6d4r" path="res://resources/items/goji_seeds.tres" id="11_goji"]
+[ext_resource type="Script" uid="uid://cmngfb3b3g0ms" path="res://scripts/items/item_data.gd" id="12_itemdata"]
+[ext_resource type="Resource" path="res://resources/herbs/ginseng.tres" id="h0_ginseng"]
+[ext_resource type="Resource" path="res://resources/herbs/astragalus.tres" id="h1_astragalus"]
+[ext_resource type="Resource" path="res://resources/herbs/fresh_ginger.tres" id="h2_fresh_ginger"]
+[ext_resource type="Resource" path="res://resources/herbs/cinnamon_bark.tres" id="h3_cinnamon_bark"]
+[ext_resource type="Resource" path="res://resources/herbs/chrysanthemum.tres" id="h4_chrysanthemum"]
+[ext_resource type="Resource" path="res://resources/herbs/mint.tres" id="h5_mint"]
+[ext_resource type="Resource" path="res://resources/herbs/tangerine_peel.tres" id="h6_tangerine_peel"]
+[ext_resource type="Resource" path="res://resources/herbs/cyperus.tres" id="h7_cyperus"]
+[ext_resource type="Resource" path="res://resources/herbs/licorice_root.tres" id="h8_licorice_root"]
+[ext_resource type="Resource" path="res://resources/herbs/chinese_yam.tres" id="h9_chinese_yam"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53g1v"]
 texture = ExtResource("3_53g1v")
@@ -20,6 +33,7 @@ offset_bottom = -375.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_53g1v")
+starting_items = Array[ExtResource("12_itemdata")]([ExtResource("10_hoe"), ExtResource("11_goji"), ExtResource("h0_ginseng"), ExtResource("h1_astragalus"), ExtResource("h2_fresh_ginger"), ExtResource("h3_cinnamon_bark"), ExtResource("h4_chrysanthemum"), ExtResource("h5_mint"), ExtResource("h6_tangerine_peel"), ExtResource("h7_cyperus"), ExtResource("h8_licorice_root"), ExtResource("h9_chinese_yam")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=745951265]
 texture_filter = 1
