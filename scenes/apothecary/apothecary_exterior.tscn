@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="Shape_building"]
+size = Vector2(96, 60)
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(20, 24)
+
+[node name="ApothecaryExterior" type="Node2D"]
+
+[node name="Walls" type="Polygon2D" parent="."]
+color = Color(0.76, 0.62, 0.46, 1)
+polygon = PackedVector2Array(-48, -64, 48, -64, 48, 0, -48, 0)
+
+[node name="Roof" type="Polygon2D" parent="."]
+color = Color(0.6, 0.2, 0.18, 1)
+polygon = PackedVector2Array(-58, -62, 58, -62, 40, -92, -40, -92)
+
+[node name="Sign" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -52.0
+offset_right = 40.0
+offset_bottom = -40.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.05, 1)
+theme_override_font_sizes/font_size = 8
+text = "Apothecary"
+horizontal_alignment = 1
+
+[node name="DoorVisual" type="Polygon2D" parent="."]
+color = Color(0.35, 0.2, 0.1, 1)
+polygon = PackedVector2Array(-9, -22, 9, -22, 9, 0, -9, 0)
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -32)
+shape = SubResource("Shape_building")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(0, -10)
+script = ExtResource("1_door")
+destination_group = &"apothecary_entry_spawn"
+interact_range = 36.0
+prompt_text = "Click to enter"
+prompt_offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="ExitSpawn" type="Marker2D" parent="." groups=["apothecary_exit_spawn"]]
+position = Vector2(0, 16)

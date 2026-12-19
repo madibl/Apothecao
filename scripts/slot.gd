@@ -14,10 +14,6 @@ func _ready() -> void:
 	empty_style = StyleBoxTexture.new()
 	default_style.texture = default_tex
 	empty_style.texture = empty_tex
-	
-	if randi() % 2 == 0:
-		item = ItemClass.instantiate()
-		add_child(item)
 	refresh_style()
 
 func refresh_style():
@@ -39,4 +35,13 @@ func put_into_slot(new_item):
 	var inventoryNode = find_parent("Inventory")
 	inventoryNode.remove_child(item)
 	add_child(item)
+	refresh_style()
+
+# Creates a new item in this (empty) slot. Used to seed the starting inventory.
+func spawn_item(data: ItemData, quantity: int = 1) -> void:
+	item = ItemClass.instantiate()
+	item.data = data
+	item.quantity = quantity
+	add_child(item)
+	item.update_quantity_label()
 	refresh_style()

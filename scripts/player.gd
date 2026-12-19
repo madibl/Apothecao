@@ -12,8 +12,18 @@ extends CharacterBody2D
 var direction: Vector2 = Vector2.DOWN
 var target_cell: Vector2i
 
+# Set by menus (e.g. the workbench) to freeze movement and item use.
+var controls_locked: bool = false
+
+func _ready() -> void:
+	add_to_group("player")
+
 func read_input():
 	velocity = Vector2()
+	if controls_locked:
+		move_and_slide()
+		return
+
 	if Input.is_action_pressed("up"):
 		velocity.y -= 1
 		
@@ -87,11 +97,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if inventory == null:
 		return
 
-	if inventory.is_visible_in_tree():
+	if inventory.is_visible_in_tree() or controls_locked:
 		return
 
 	if event.is_action_pressed("use_item"):
-		use_active_item()
+		if not try_interact():
+			use_active_item()
 		get_viewport().set_input_as_handled()
 
 	elif event.is_action_pressed("use_item_secondary"):
@@ -130,7 +141,7 @@ func update_tile_target() -> void:
 	if terrain == null:
 		return
 
-	if inventory == null or inventory.is_visible_in_tree():
+	if inventory == null or inventory.is_visible_in_tree() or controls_locked:
 		terrain.hide_highlight()
 		return
 
@@ -173,3 +184,34 @@ func setup_interaction_circle() -> void:
 	interaction_circle.default_color = Color(1, 1, 1, 0.5)
 	interaction_circle.z_index = 10
 	interaction_circle.show()
+
+# Clicks an Interactable under the mouse (doors, workbench, customer).
+# Returns true if the click landed on one, even if out of reach,
+# so the click does not also fall through to using the held item.
+func try_interact() -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = get_global_mouse_position()
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+
+	for hit in get_world_2d().direct_space_state.intersect_point(query):
+		var interactable := hit.collider as Interactable
+
+		if interactable == null:
+			continue
+
+		if interactable.is_in_range(self):
+			interactable.interact(self)
+
+		return true
+
+	return false
+
+# Moves the player so their feet land on `world_position`.
+func teleport_feet_to(world_position: Vector2) -> void:
+	global_position = world_position - feet.position
+	velocity = Vector2.ZERO
+
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if camera != null:
+		camera.reset_smoothing()
